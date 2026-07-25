@@ -12,13 +12,14 @@ import {
   type FormState,
 } from "@/lib/properties"
 import type { Property } from "@/lib/supabase/types"
+import { useTranslation } from "@/context/language-context"
 
 type PropertyFormProps = {
   action: (state: FormState, formData: FormData) => Promise<FormState>
   property?: Property
-  submitLabel: string
-  title: string
-  description: string
+  submitLabel?: string
+  title?: string
+  description?: string
 }
 
 const initialState: FormState = {}
@@ -30,13 +31,18 @@ export function PropertyForm({
   title,
   description,
 }: PropertyFormProps) {
+  const { t } = useTranslation()
   const [state, formAction, pending] = useActionState(action, initialState)
+
+  const formTitle = title || (property ? t("propertyForm.editTitle") : t("propertyForm.createTitle"))
+  const formDesc = description || (property ? t("propertyForm.editDesc") : t("propertyForm.createDesc"))
+  const btnLabel = submitLabel || t("propertyForm.saveChanges")
 
   return (
     <div className="flex flex-col w-full border border-border/70 bg-card rounded-xl shadow-sm p-8">
       <div className="mb-8">
-        <h1 className="font-serif text-3xl font-normal tracking-tight text-foreground">{title}</h1>
-        <p className="mt-1 text-muted-foreground">{description}</p>
+        <h1 className="font-serif text-3xl font-normal tracking-tight text-foreground">{formTitle}</h1>
+        <p className="mt-1 text-muted-foreground">{formDesc}</p>
       </div>
 
       <form action={formAction}>
@@ -46,23 +52,23 @@ export function PropertyForm({
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div>
             <h2 className="text-balance font-serif text-xl font-normal text-foreground">
-              Basic Details
+              {t("propertyForm.sectionBasic")}
             </h2>
             <p className="mt-1 text-pretty text-muted-foreground text-sm leading-6">
-              Essential information and categorization.
+              {t("propertyForm.sectionBasicDesc")}
             </p>
           </div>
           <div className="sm:max-w-3xl md:col-span-2">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
               <div className="col-span-full">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="name">Property Name</FieldLabel>
+                  <FieldLabel htmlFor="name">{t("propertyForm.propertyName")}</FieldLabel>
                   <FieldContent>
                     <Input
                       id="name"
                       name="name"
                       defaultValue={property?.name}
-                      placeholder="Luxury apartment in New Cairo"
+                      placeholder={t("propertyForm.propertyNamePlaceholder")}
                     />
                     <FieldError>{state.errors?.name}</FieldError>
                   </FieldContent>
@@ -71,7 +77,7 @@ export function PropertyForm({
 
               <div className="col-span-full sm:col-span-2">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="category">Category</FieldLabel>
+                  <FieldLabel htmlFor="category">{t("propertyForm.category")}</FieldLabel>
                   <FieldContent>
                     <select
                       id="category"
@@ -90,7 +96,7 @@ export function PropertyForm({
 
               <div className="col-span-full sm:col-span-2">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="operationType">Operation Type</FieldLabel>
+                  <FieldLabel htmlFor="operationType">{t("propertyForm.operationType")}</FieldLabel>
                   <FieldContent>
                     <select
                       id="operationType"
@@ -109,7 +115,7 @@ export function PropertyForm({
 
               <div className="col-span-full sm:col-span-2">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="propertyStatus">Status</FieldLabel>
+                  <FieldLabel htmlFor="propertyStatus">{t("propertyForm.status")}</FieldLabel>
                   <FieldContent>
                     <select
                       id="propertyStatus"
@@ -135,19 +141,19 @@ export function PropertyForm({
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div>
             <h2 className="text-balance font-serif text-xl font-normal text-foreground">
-              Location & Size
+              {t("propertyForm.sectionLocation")}
             </h2>
             <p className="mt-1 text-pretty text-muted-foreground text-sm leading-6">
-              Where is the property and how big is it?
+              {t("propertyForm.sectionLocationDesc")}
             </p>
           </div>
           <div className="sm:max-w-3xl md:col-span-2">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
               <div className="col-span-full sm:col-span-4">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="location">Location</FieldLabel>
+                  <FieldLabel htmlFor="location">{t("propertyForm.location")}</FieldLabel>
                   <FieldContent>
-                    <Input id="location" name="location" defaultValue={property?.location ?? ""} placeholder="New Cairo, 5th Settlement" />
+                    <Input id="location" name="location" defaultValue={property?.location ?? ""} placeholder={t("propertyForm.locationPlaceholder")} />
                     <FieldError>{state.errors?.location}</FieldError>
                   </FieldContent>
                 </Field>
@@ -155,7 +161,7 @@ export function PropertyForm({
 
               <div className="col-span-full sm:col-span-2">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="area">Area (m&sup2;)</FieldLabel>
+                  <FieldLabel htmlFor="area">{t("propertyForm.area")}</FieldLabel>
                   <FieldContent>
                     <Input
                       id="area"
@@ -180,26 +186,26 @@ export function PropertyForm({
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div>
             <h2 className="text-balance font-serif text-xl font-normal text-foreground">
-              Features
+              {t("propertyForm.sectionFeatures")}
             </h2>
             <p className="mt-1 text-pretty text-muted-foreground text-sm leading-6">
-              Property specifications and amenities.
+              {t("propertyForm.sectionFeaturesDesc")}
             </p>
           </div>
           <div className="sm:max-w-3xl md:col-span-2">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
               <div className="col-span-full sm:col-span-3">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="finishing">Finishing</FieldLabel>
+                  <FieldLabel htmlFor="finishing">{t("propertyForm.finishing")}</FieldLabel>
                   <FieldContent>
-                    <Input id="finishing" name="finishing" defaultValue={property?.finishing ?? ""} placeholder="Super Lux" />
+                    <Input id="finishing" name="finishing" defaultValue={property?.finishing ?? ""} placeholder={t("propertyForm.finishingPlaceholder")} />
                   </FieldContent>
                 </Field>
               </div>
 
               <div className="col-span-full sm:col-span-3">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="buildYear">Build Year</FieldLabel>
+                  <FieldLabel htmlFor="buildYear">{t("propertyForm.buildYear")}</FieldLabel>
                   <FieldContent>
                     <Input
                       id="buildYear"
@@ -216,7 +222,7 @@ export function PropertyForm({
 
               <div className="col-span-full sm:col-span-3">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="elevatorsCount">Elevators</FieldLabel>
+                  <FieldLabel htmlFor="elevatorsCount">{t("propertyForm.elevators")}</FieldLabel>
                   <FieldContent>
                     <Input
                       id="elevatorsCount"
@@ -232,7 +238,7 @@ export function PropertyForm({
 
               <div className="col-span-full sm:col-span-3">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="hasGarage">Garage</FieldLabel>
+                  <FieldLabel htmlFor="hasGarage">{t("propertyForm.garage")}</FieldLabel>
                   <FieldContent>
                     <div className="flex h-10 items-center">
                       <input
@@ -242,7 +248,7 @@ export function PropertyForm({
                         defaultChecked={property?.hasGarage ?? false}
                         className="h-4 w-4 rounded border-border"
                       />
-                      <span className="ml-2 text-sm text-foreground">Has attached garage</span>
+                      <span className="ml-2 rtl:mr-2 rtl:ml-0 text-sm text-foreground">{t("propertyForm.hasGarage")}</span>
                     </div>
                   </FieldContent>
                 </Field>
@@ -257,17 +263,17 @@ export function PropertyForm({
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div>
             <h2 className="text-balance font-serif text-xl font-normal text-foreground">
-              Financials
+              {t("propertyForm.sectionFinancials")}
             </h2>
             <p className="mt-1 text-pretty text-muted-foreground text-sm leading-6">
-              Pricing, rent values, and deposits.
+              {t("propertyForm.sectionFinancialsDesc")}
             </p>
           </div>
           <div className="sm:max-w-3xl md:col-span-2">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
               <div className="col-span-full sm:col-span-3">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="price">Price (Sale)</FieldLabel>
+                  <FieldLabel htmlFor="price">{t("propertyForm.price")}</FieldLabel>
                   <FieldContent>
                     <Input
                       id="price"
@@ -285,7 +291,7 @@ export function PropertyForm({
 
               <div className="col-span-full sm:col-span-3">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="rentValue">Rent Value</FieldLabel>
+                  <FieldLabel htmlFor="rentValue">{t("propertyForm.rentValue")}</FieldLabel>
                   <FieldContent>
                     <Input
                       id="rentValue"
@@ -302,13 +308,13 @@ export function PropertyForm({
 
               <div className="col-span-full sm:col-span-3">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="rentPeriod">Rent Period</FieldLabel>
+                  <FieldLabel htmlFor="rentPeriod">{t("propertyForm.rentPeriod")}</FieldLabel>
                   <FieldContent>
                     <Input
                       id="rentPeriod"
                       name="rentPeriod"
                       defaultValue={property?.rentPeriod ?? ""}
-                      placeholder="Monthly"
+                      placeholder={t("propertyForm.rentPeriodPlaceholder")}
                     />
                   </FieldContent>
                 </Field>
@@ -316,7 +322,7 @@ export function PropertyForm({
 
               <div className="col-span-full sm:col-span-3">
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="securityDeposit">Security Deposit</FieldLabel>
+                  <FieldLabel htmlFor="securityDeposit">{t("propertyForm.securityDeposit")}</FieldLabel>
                   <FieldContent>
                     <Input
                       id="securityDeposit"
@@ -339,7 +345,7 @@ export function PropertyForm({
         <div className="flex items-center justify-end space-x-4">
           <FieldError>{state.message}</FieldError>
           <Button className="whitespace-nowrap min-w-32" type="submit" disabled={pending}>
-            {pending ? "Saving..." : submitLabel}
+            {pending ? t("propertyForm.saving") : btnLabel}
           </Button>
         </div>
       </form>
