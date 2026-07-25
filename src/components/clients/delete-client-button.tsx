@@ -13,8 +13,10 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import { useTranslation } from "@/context/language-context"
 
 export function DeleteClientButton({ id }: { id: string }) {
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [state, action, pending] = useActionState(
     async (_prev: any, formData: FormData) => {
@@ -40,17 +42,17 @@ export function DeleteClientButton({ id }: { id: string }) {
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-serif text-xl">Delete Client</AlertDialogTitle>
+            <AlertDialogTitle className="font-serif text-xl">{t("clients.deleteTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete this client contact? This action cannot be undone.
+              {t("clients.deleteDesc")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={pending}>{t("clients.cancel")}</AlertDialogCancel>
             <form action={action}>
               <input type="hidden" name="id" value={id} />
               <Button type="submit" variant="destructive" disabled={pending}>
-                {pending ? "Deleting..." : "Delete Client"}
+                {pending ? t("clients.saving") : t("clients.confirmDelete")}
               </Button>
             </form>
           </AlertDialogFooter>

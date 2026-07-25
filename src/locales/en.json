@@ -1,0 +1,78 @@
+{
+  "brand": {
+    "name": "RealEstate Bot"
+  },
+  "nav": {
+    "product": "Product",
+    "overview": "Overview",
+    "properties": "Properties",
+    "clients": "Clients",
+    "administration": "Administration",
+    "settings": "Settings",
+    "logout": "Logout",
+    "language": "العربية"
+  },
+  "overview": {
+    "title": "Overview",
+    "subtitle": "Quick analysis about properties and clients.",
+    "totalProperties": "Total Properties",
+    "activeClients": "Active Clients",
+    "recentProperties": "Recent Properties",
+    "recentClients": "Recent Clients",
+    "noProperties": "No properties found.",
+    "noClients": "No clients found."
+  },
+  "properties": {
+    "title": "Properties Portfolio",
+    "subtitle": "View the current inventory, open any property for full details, and manage the records.",
+    "addProperty": "Add property",
+    "noProperties": "No properties yet. Create the first record to start managing your listings.",
+    "category": "Category",
+    "area": "Area",
+    "price": "Price",
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete Property",
+    "deleteDesc": "Are you sure you want to delete this property? This action cannot be undone.",
+    "confirmDelete": "Delete Property",
+    "cancel": "Cancel",
+    "deleting": "Deleting..."
+  },
+  "clients": {
+    "title": "Client Directory",
+    "subtitle": "Manage your leads, active negotiations, and closed clients.",
+    "addClient": "Add Client",
+    "editClient": "Edit Client",
+    "viewClient": "View Client Details",
+    "noClients": "No clients yet. Click \"Add Client\" to get started.",
+    "allClients": "All Clients",
+    "contactsCount": "contacts in your database.",
+    "colName": "Name",
+    "colContact": "Contact",
+    "colStage": "Stage",
+    "colBudget": "Budget",
+    "colPreferences": "Preferences",
+    "colAdded": "Added",
+    "colActions": "Actions",
+    "deleteTitle": "Delete Client",
+    "deleteDesc": "Are you sure you want to delete this client contact? This action cannot be undone.",
+    "confirmDelete": "Delete Client",
+    "cancel": "Cancel",
+    "saving": "Saving...",
+    "save": "Save"
+  },
+  "stages": {
+    "NEW": "New Lead",
+    "CONTACTED": "Contacted",
+    "NEGOTIATING": "Negotiating",
+    "CLOSED": "Closed"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "close": "Close",
+    "success": "Success",
+    "error": "Error"
+  }
+}

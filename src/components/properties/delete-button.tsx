@@ -15,10 +15,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import { useTranslation } from "@/context/language-context"
 
 const initialState: FormState = {}
 
 export function DeletePropertyButton({ id }: { id: string }) {
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [state, action, pending] = useActionState(
     async (_prev: FormState, formData: FormData) => {
@@ -39,26 +41,26 @@ export function DeletePropertyButton({ id }: { id: string }) {
         onClick={() => setOpen(true)}
       >
         <Trash2Icon className="h-4 w-4" />
-        Delete
+        {t("properties.delete")}
       </Button>
 
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-serif text-xl">Delete Property</AlertDialogTitle>
+            <AlertDialogTitle className="font-serif text-xl">{t("properties.deleteTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete this property? This action cannot be undone.
+              {t("properties.deleteDesc")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           {state.message && (
             <p className="text-xs text-destructive">{state.message}</p>
           )}
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={pending}>{t("properties.cancel")}</AlertDialogCancel>
             <form action={action}>
               <input type="hidden" name="id" value={id} />
               <Button type="submit" variant="destructive" disabled={pending}>
-                {pending ? "Deleting..." : "Delete Property"}
+                {pending ? t("properties.deleting") : t("properties.confirmDelete")}
               </Button>
             </form>
           </AlertDialogFooter>

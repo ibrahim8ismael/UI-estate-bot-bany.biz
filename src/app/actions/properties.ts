@@ -27,10 +27,16 @@ export async function createPropertyAction(
     }
   }
 
+  const now = new Date().toISOString()
   const supabase = createSupabaseClient()
   const { data, error } = await supabase
     .from("Property")
-    .insert(parsed.values)
+    .insert({
+      ...parsed.values,
+      id: crypto.randomUUID(),
+      createdAt: now,
+      updatedAt: now,
+    })
     .select("id")
     .single()
 
@@ -69,10 +75,14 @@ export async function updatePropertyAction(
     }
   }
 
+  const now = new Date().toISOString()
   const supabase = createSupabaseClient()
   const { data, error } = await supabase
     .from("Property")
-    .update(parsed.values)
+    .update({
+      ...parsed.values,
+      updatedAt: now,
+    })
     .eq("id", id)
     .select("id")
     .single()

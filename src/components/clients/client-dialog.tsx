@@ -14,13 +14,7 @@ import { Input } from "@/components/ui/input"
 import { Field, FieldLabel, FieldError } from "@/components/ui/field"
 import { saveClientAction, type FormState } from "@/app/actions/clients"
 import { Label } from "@/components/ui/label"
-
-const STAGE_OPTIONS = [
-  { value: "NEW", label: "New Lead" },
-  { value: "CONTACTED", label: "Contacted" },
-  { value: "NEGOTIATING", label: "Negotiating" },
-  { value: "CLOSED", label: "Closed" },
-]
+import { useTranslation } from "@/context/language-context"
 
 export function ClientDialog({
   client,
@@ -33,6 +27,7 @@ export function ClientDialog({
   open?: boolean
   onOpenChange?: (open: boolean) => void
 }) {
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const isControlled = controlledOpen !== undefined
   const isOpen = isControlled ? controlledOpen : open
@@ -49,6 +44,13 @@ export function ClientDialog({
     }
   }, [state.message, setOpenState])
 
+  const stageOptions = [
+    { value: "NEW", label: t("stages.NEW") },
+    { value: "CONTACTED", label: t("stages.CONTACTED") },
+    { value: "NEGOTIATING", label: t("stages.NEGOTIATING") },
+    { value: "CLOSED", label: t("stages.CLOSED") },
+  ]
+
   return (
     <Dialog open={isOpen} onOpenChange={setOpenState}>
       {children && (
@@ -62,12 +64,12 @@ export function ClientDialog({
       <DialogContent className="sm:max-w-[440px]">
         <DialogHeader>
           <DialogTitle className="font-serif text-2xl font-normal">
-            {client ? "Edit Client" : "Add Client"}
+            {client ? t("clients.editClient") : t("clients.addClient")}
           </DialogTitle>
           <DialogDescription>
             {client
-              ? "Update the client's information."
-              : "Enter the details for the new client."}
+              ? t("clients.editClient")
+              : t("clients.addClient")}
           </DialogDescription>
         </DialogHeader>
 
@@ -76,7 +78,7 @@ export function ClientDialog({
 
           {/* Name */}
           <Field className="grid gap-1.5">
-            <FieldLabel htmlFor="client-name">Name *</FieldLabel>
+            <FieldLabel htmlFor="client-name">{t("clients.colName")} *</FieldLabel>
             <Input
               id="client-name"
               name="name"
@@ -113,14 +115,14 @@ export function ClientDialog({
 
           {/* Stage */}
           <div className="grid gap-1.5">
-            <Label htmlFor="client-stage">Stage</Label>
+            <Label htmlFor="client-stage">{t("clients.colStage")}</Label>
             <select
               id="client-stage"
               name="stage"
               defaultValue={client?.stage ?? "NEW"}
               className="h-10 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring"
             >
-              {STAGE_OPTIONS.map((opt) => (
+              {stageOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>
                   {opt.label}
                 </option>
@@ -130,7 +132,7 @@ export function ClientDialog({
 
           {/* Budget */}
           <Field className="grid gap-1.5">
-            <FieldLabel htmlFor="client-budget">Budget (EGP)</FieldLabel>
+            <FieldLabel htmlFor="client-budget">{t("clients.colBudget")} (EGP)</FieldLabel>
             <Input
               id="client-budget"
               name="budget"
@@ -144,7 +146,7 @@ export function ClientDialog({
 
           {/* Preferences */}
           <Field className="grid gap-1.5">
-            <FieldLabel htmlFor="client-preferences">Preferences</FieldLabel>
+            <FieldLabel htmlFor="client-preferences">{t("clients.colPreferences")}</FieldLabel>
             <Input
               id="client-preferences"
               name="preferences"
@@ -163,10 +165,10 @@ export function ClientDialog({
               variant="outline"
               onClick={() => setOpenState(false)}
             >
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button type="submit" disabled={pending}>
-              {pending ? "Saving..." : "Save"}
+              {pending ? t("clients.saving") : t("common.save")}
             </Button>
           </DialogFooter>
         </form>

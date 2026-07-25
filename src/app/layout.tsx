@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
+import { LanguageProvider } from "@/context/language-context";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -14,8 +15,8 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "EstateFlow Admin",
-  description: "Supabase-backed real estate CRUD dashboard",
+  title: "RealEstate Bot Dashboard",
+  description: "Real estate CRUD dashboard",
 }
 
 export default function RootLayout({
@@ -26,7 +27,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`h-full antialiased ${inter.variable} ${cormorant.variable}`}>
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
-        {children}
+        <LanguageProvider>
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   )
