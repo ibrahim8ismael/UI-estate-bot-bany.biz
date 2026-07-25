@@ -1,31 +1,69 @@
 "use client"
 
-import { useActionState } from "react"
+import { useState, useActionState } from "react"
 
 import { deletePropertyAction } from "@/app/actions/properties"
 import { Button } from "@/components/ui/button"
+import { Trash2Icon } from "lucide-react"
 import type { FormState } from "@/lib/properties"
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 
 const initialState: FormState = {}
 
 export function DeletePropertyButton({ id }: { id: string }) {
+  const [open, setOpen] = useState(false)
   const [state, action, pending] = useActionState(
     async (_prev: FormState, formData: FormData) => {
       const result = await deletePropertyAction(formData)
+      setOpen(false)
       return result ?? {}
     },
     initialState,
   )
 
   return (
-    <form action={action}>
-      <input type="hidden" name="id" value={id} />
-      <Button type="submit" variant="destructive" size="sm" className="w-full font-medium" disabled={pending}>
-        {pending ? "..." : "Del"}
+    <>
+      <Button
+        type="button"
+        variant="destructive"
+        size="sm"
+        className="w-full font-medium flex items-center justify-center gap-2"
+        onClick={() => setOpen(true)}
+      >
+        <Trash2Icon className="h-4 w-4" />
+        Delete
       </Button>
-      {state.message ? (
-        <p className="mt-1 text-xs text-red-500">{state.message}</p>
-      ) : null}
-    </form>
+
+      <AlertDialog open={open} onOpenChange={setOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-serif text-xl">Delete Property</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to delete this property? This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          {state.message && (
+            <p className="text-xs text-destructive">{state.message}</p>
+          )}
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
+            <form action={action}>
+              <input type="hidden" name="id" value={id} />
+              <Button type="submit" variant="destructive" disabled={pending}>
+                {pending ? "Deleting..." : "Delete Property"}
+              </Button>
+            </form>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   )
 }

@@ -6,7 +6,7 @@ import { StatusBadge } from "@/components/properties/status-badge"
 import { requireUser } from "@/lib/auth"
 import { currency } from "@/lib/format"
 import { createSupabaseClient } from "@/lib/supabase/server"
-import { EditIcon, MapPinIcon } from "lucide-react"
+import { EditIcon, MapPinIcon, EyeIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export default async function PropertiesPage() {
@@ -80,14 +80,20 @@ export default async function PropertiesPage() {
                   </div>
                 </div>
               </CardContent>
-              <CardFooter className="flex items-center gap-2 border-t pt-4">
+              <CardFooter className="grid grid-cols-3 gap-2 border-t pt-4">
                 <Button variant="outline" size="sm" className="w-full font-medium p-0">
-                  <Link href={`/properties/${property.id}`} className="flex items-center justify-center w-full h-full">
-                    <EditIcon className="mr-2 h-4 w-4" />
+                  <Link href={`/properties/${property.id}`} className="flex items-center justify-center w-full h-full gap-1.5">
+                    <EyeIcon className="h-3.5 w-3.5" />
+                    View
+                  </Link>
+                </Button>
+                <Button variant="outline" size="sm" className="w-full font-medium p-0">
+                  <Link href={`/properties/${property.id}`} className="flex items-center justify-center w-full h-full gap-1.5">
+                    <EditIcon className="h-3.5 w-3.5" />
                     Edit
                   </Link>
                 </Button>
-                <div className="shrink-0">
+                <div className="w-full">
                   <DeletePropertyButton id={property.id} />
                 </div>
               </CardFooter>

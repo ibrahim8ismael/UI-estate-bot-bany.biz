@@ -1,6 +1,6 @@
 "use client";
 
-import { Logo } from "@/components/logo";
+import { BotIcon } from "lucide-react";
 import {
 	Sidebar,
 	SidebarContent,
@@ -27,8 +27,8 @@ export function AppSidebar() {
 					className="rounded-lg flex h-10 w-max items-center justify-center px-3 hover:bg-muted dark:hover:bg-muted/50"
 					href="#link"
 				>
-					<Logo className="h-4" />
-					<span className="sr-only">Efferd</span>
+					<BotIcon className="mr-2 h-5 w-5 text-primary" />
+					<span className="font-serif font-medium text-lg tracking-tight">RealEstate Bot</span>
 				</a>
 			</SidebarHeader>
 			<SidebarContent>
